@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REM | 体・心・脳を整える習慣化アプリ</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- 1枚目を参考にした濃いめのグリーン・ピンク・パープルの華やかなグラデーションオーブ -->
+  <div class="bg-orb orb-green"></div>
+  <div class="bg-orb orb-pink"></div>
+  <div class="bg-orb orb-purple"></div>
+
+  <div class="app-shell">
+    <!-- ヘッダー＆ナビゲーション（ホーム・記録・ポイント交換・マインドセット・イベント・レシピ） -->
+    <header class="topbar glass">
+      <a href="#home" class="brand-logo" data-view-link="home" aria-label="REM ホームへ">
+        <span class="logo-mark">REM</span>
+        <span class="logo-meaning">Relax · Enjoy · Mindset</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="メインナビゲーション">
+        <button class="nav-btn active" data-view="home" type="button">ホーム</button>
+        <button class="nav-btn" data-view="record" type="button">記録</button>
+        <button class="nav-btn" data-view="exchange" type="button">ポイント交換</button>
+        <button class="nav-btn" data-view="mindset" type="button">マインドセット</button>
+        <button class="nav-btn" data-view="events" type="button">イベント</button>
+        <button class="nav-btn" data-view="recipes" type="button">レシピ</button>
+      </nav>
+
+      <div class="points-chip">
+        <span>保有ポイント</span>
+        <strong id="points-display">120 pt</strong>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 1. ホーム -->
+      <section id="view-home" class="view-panel active">
+        <div class="app-intro">
+          <div class="color-dots" aria-hidden="true">
+            <span class="dot dot-green"></span>
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-purple"></span>
+          </div>
+          <span class="eyebrow">体・心・脳を整える習慣化アプリ</span>
+          <h1>REM — Relax · Enjoy · Mindset</h1>
+        </div>
+
+        <!-- 今日の名言 -->
+        <div class="quote-card glass">
+          <span class="quote-badge">今日の名言</span>
+          <blockquote id="daily-quote-text" class="quote-text">
+            小さな一歩を積み重ねることが、やがて大きな景色をつくる。
+          </blockquote>
+          <p id="daily-quote-author" class="quote-author">— REM Daily Note</p>
+        </div>
+
+        <!-- メインコンテンツ：Re_Positive（リポジティブ） -->
+        <div class="re-positive-main glass">
+          <div class="re-header">
+            <span class="eyebrow">MAIN CONTENT · 思考アシスト機能</span>
+            <h2>Re_Positive（リポジティブ）</h2>
+            <p class="muted">
+              悩みや不安を書いてボタンを押すと、別の視点から物事を捉え直すヒントを提案します。
+              ネガティブな気持ちを新しい気づきに変え、思考のクセや偏りも客観的に可視化します。
+            </p>
+          </div>
+
+          <form id="re-positive-form" class="stack-form">
+            <label>
+              いま抱えている悩みや不安
+              <textarea
+                id="re-positive-input"
+                rows="3"
+                placeholder="例：周りと比べて焦ってしまう、なんだか疲れが抜けない、失敗が怖い"
+              ></textarea>
+            </label>
+
+            <!-- 3枚目の文字ボタンを削除し、2枚目の写真のRe_Positiveボタンそのもの（余白切り抜き済み）に置き換え -->
+            <div class="re-btn-stage">
+              <button class="re-image-submit-btn" type="submit" aria-label="Re_Positive">
+                <span class="re-btn-crop-box">
+                  <img
+                    src="{{ url_for('static', filename='images/re-positive-title-button.webp') }}"
+                    alt="Re_Positive"
+                    class="re-positive-pill-img"
+                  />
+                </span>
+              </button>
+            </div>
+          </form>
+
+          <!-- 変換結果 -->
+          <div id="re-positive-result" class="re-result hidden">
+            <div class="result-meta">
+              <span class="pattern-badge" id="result-pattern">思考パターン</span>
+            </div>
+            <div class="result-block">
+              <span class="result-label">受け止め</span>
+              <p id="result-empathy"></p>
+            </div>
+            <div class="result-block highlight">
+              <span class="result-label">別の視点からのリフレーミング</span>
+              <p id="result-reframe"></p>
+            </div>
+            <div class="result-block">
+              <span class="result-label">次の小さなアクションヒント</span>
+              <p id="result-hint"></p>
+            </div>
+          </div>
+
+          <!-- 思考のクセ・偏り分析 -->
+          <div class="analytics-box">
+            <div class="analytics-head">
+              <div>
+                <h3>思考のクセ・傾向データ分析</h3>
+                <p class="muted">入力された悩みから、よく現れる思考パターンを客観的にまとめています。</p>
+              </div>
+              <div class="analytics-stat">
+                <span>累計分析数：<strong id="analytics-total">2</strong>件</span>
+                <span>主な傾向：<strong id="analytics-top">比較・焦り傾向</strong></span>
+              </div>
+            </div>
+            <div id="analytics-bars" class="analytics-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 記録 -->
+      <section id="view-record" class="view-panel">
+        <div class="glass form-card">
+          <span class="eyebrow">RECORD &amp; OUTPUT</span>
+          <h2>日々の行動・アウトプットを記録する</h2>
+          <p class="muted">記録・投稿するとポイントが貯まり、お買い物クーポンなどと交換できます。</p>
+          <form id="post-form" class="stack-form">
+            <label>
+              記録カテゴリ
+              <select id="post-category">
+                <option value="レシピ実践">レシピ実践（+30pt）</option>
+                <option value="リラックス・行動記録">リラックス・行動記録（+20pt）</option>
+                <option value="マインドセット・気づき">マインドセット・気づき（+40pt）</option>
+              </select>
+            </label>
+            <label>
+              タイトル
+              <input id="post-title" type="text" placeholder="例：豆乳みそスープを作ってゆっくり休んだ" required />
+            </label>
+            <label>
+              気づき・メモ
+              <textarea id="post-comment" rows="3" placeholder="やってみた感想や気分の変化を記録しましょう" required></textarea>
+            </label>
+            <button class="primary-btn" type="submit">記録してポイントを受け取る</button>
+          </form>
+        </div>
+
+        <div class="section-head" style="margin-top: 26px;">
+          <h3>みんなの記録・投稿一覧</h3>
+        </div>
+        <div id="posts-list" class="card-grid"></div>
+      </section>
+
+      <!-- 3. ポイント交換 -->
+      <section id="view-exchange" class="view-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">POINT REWARD</span>
+            <h2>ポイント交換</h2>
+            <p class="muted">貯まったポイントはお買い物やご褒美アイテムに利用できます。</p>
+          </div>
+          <div class="points-chip large">
+            <span>現在の残高</span>
+            <strong id="exchange-points-display">120 pt</strong>
+          </div>
+        </div>
+        <div id="rewards-list" class="card-grid"></div>
+
+        <div class="section-head" style="margin-top: 26px;">
+          <h3>交換履歴</h3>
+        </div>
+        <div id="exchange-history-list" class="history-list glass"></div>
+      </section>
+
+      <!-- 4. マインドセット -->
+      <section id="view-mindset" class="view-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MINDSET</span>
+            <h2>毎日を整えるマインドセット</h2>
+            <p class="muted">思考のクセをゆるめ、前向きな習慣を育てるヒントをお届けします。</p>
+          </div>
+        </div>
+        <div id="mindset-list" class="card-grid"></div>
+      </section>
+
+      <!-- 5. イベント（コスメPOPUP記事＋Prism franc cosmeバナー / マンション見学記事＋PRISM TOWERバナー） -->
+      <section id="view-events" class="view-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ENJOY &amp; REFRESH</span>
+            <h2>レジャー・イベント情報</h2>
+            <p class="muted">注目のポップアップやモデルルーム見学、週末のリフレッシュ企画をご紹介します。</p>
+          </div>
+        </div>
+
+        <div class="featured-event-stack">
+          <!-- コスメポップアップイベント記事 ＋ Prism franc cosme バナー広告 -->
+          <article class="featured-event-row glass">
+            <div class="featured-event-body">
+              <div class="card-top">
+                <span class="tag-pill pill-pink">ビューティー・POPUP</span>
+                <span class="status-tag">開催中</span>
+              </div>
+              <h3>【期間限定】Prism franc cosme 体験ポップアップイベント開催！</h3>
+              <p class="event-meta">📍 表参道・ヒルズギャラリー 1F 特設スペース ｜ 🕒 11:00〜20:00（入場無料・予約優先）</p>
+              <p class="muted">
+                話題のナイアシンアミド配合アイセラム＆美容液を実際に試せる限定ポップアップイベント。
+                肌悩みに合わせたカウンセリングや、来場者限定のスペシャルお試しセット案内も実施中です。
+              </p>
+            </div>
+            <aside class="ad-banner-box" aria-label="Prism franc cosme 広告バナー">
+              <span class="ad-label">PR · PICK UP BANNER</span>
+              <a href="#events" class="banner-link" onclick="showToast('Prism franc cosme 特設ページへ移動します'); return false;">
+                <img
+                  src="{{ url_for('static', filename='images/serum-banner.webp') }}"
+                  alt="Prism franc cosme アイセラム＆美容液 お試しセット 57% off"
+                  class="portfolio-banner-img"
+                />
+              </a>
+            </aside>
+          </article>
+
+          <!-- 話題のマンション施工完了モデルルーム見学予約受付中記事 ＋ PRISM TOWER バナー広告 -->
+          <article class="featured-event-row glass">
+            <div class="featured-event-body">
+              <div class="card-top">
+                <span class="tag-pill pill-purple">ライフスタイル・住まい</span>
+                <span class="status-tag">見学予約受付中</span>
+              </div>
+              <h3>話題のマンション施工完了！第1期モデルルーム見学予約受付中</h3>
+              <p class="event-meta">📍 PRISM TOWER 現地モデルルーム（角住戸 3LDK 公開中） ｜ 🕒 10:00〜18:00（完全予約制）</p>
+              <p class="muted">
+                「あずましき、Japandi style — 静寂と温もりの邸宅」をコンセプトにした話題のタワーレジデンスがついに施工完了。
+                第1期モデルルーム公開につき、陽光あふれる角住戸3LDKの空間美を見学いただける予約を受付中です。
+              </p>
+            </div>
+            <aside class="ad-banner-box" aria-label="PRISM TOWER 広告バナー">
+              <span class="ad-label">PR · PICK UP BANNER</span>
+              <a href="#events" class="banner-link" onclick="showToast('PRISM TOWER モデルルーム見学予約ページへ移動します'); return false;">
+                <img
+                  src="{{ url_for('static', filename='images/mansion.jpg') }}"
+                  alt="PRISM TOWER 第1期モデルルーム公開中 角住戸3LDK"
+                  class="portfolio-banner-img"
+                />
+              </a>
+            </aside>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin-top: 28px;">
+          <h3>その他のリフレッシュイベント</h3>
+        </div>
+        <div id="events-list" class="card-grid"></div>
+      </section>
+
+      <!-- 6. レシピ（5種類 ＋ プロテイン広告バナー） -->
+      <section id="view-recipes" class="view-panel">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">RELAX &amp; BODY CARE</span>
+            <h2>整うレシピ 5選</h2>
+            <p class="muted">体と心をやさしく整える、毎日の食卓に取り入れやすい5種類のレシピです。</p>
+          </div>
+          <button class="secondary-btn" data-jump="record" type="button">作った記録を投稿する（+30pt）</button>
+        </div>
+
+        <!-- レシピ欄のプロテイン広告バナー -->
+        <aside class="recipe-ad-strip glass" aria-label="プロテイン広告バナー">
+          <div class="recipe-ad-copy">
+            <span class="ad-label">PR · DAILY BEAUTY HABIT</span>
+            <h3>毎日続ける美容習慣「PROTEIN プロテイン」</h3>
+            <p class="muted">
+              忙しい朝や運動後の栄養補給に。気分に合わせて選べる「まろやか系」と「すっきり系」の2タイプ。
+              整うレシピとあわせて、無理なく続くインナーケア習慣をはじめませんか？
+            </p>
+          </div>
+          <a href="#recipes" class="recipe-ad-media" onclick="showToast('PROTEIN ブランドサイトへ移動します'); return false;">
+            <img
+              src="{{ url_for('static', filename='images/protein.jpg') }}"
+              alt="毎日続ける美容習慣 PROTEIN プロテイン まろやか系 or すっきり系"
+              class="portfolio-banner-img"
+            />
+          </a>
+        </aside>
+
+        <div id="recipes-list" class="card-grid" style="margin-top: 20px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

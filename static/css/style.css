@@ -1,0 +1,681 @@
+:root {
+  /* 1枚目のグリーン・ピンク・パープルを濃いめに参考にした華やかで明るいパレット */
+  --green-deep: #246f50;
+  --green-mid: #3fa077;
+  --pink-deep: #c42f72;
+  --pink-mid: #ea62a0;
+  --purple-deep: #5a3c96;
+  --purple-mid: #8560c7;
+
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.98);
+  --text-main: #211d2b;
+  --text-muted: #565068;
+  --shadow-soft: 0 14px 36px rgba(84, 58, 138, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--text-main);
+  /* 明るく華やかなベース背景 */
+  background: linear-gradient(135deg, #d7f3e6 0%, #fbdce9 50%, #e5daf9 100%);
+  overflow-x: hidden;
+}
+
+/* 1枚目のグリーン・ピンク・パープルを濃いめに効かせた背景オーブ */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-green {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #2a8861 0%, #6fd0a7 72%);
+  top: -90px;
+  left: -70px;
+}
+
+.orb-pink {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #d4387d 0%, #f48bb9 72%);
+  top: 20%;
+  right: -80px;
+}
+
+.orb-purple {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #6442a8 0%, #a88ae3 72%);
+  bottom: -110px;
+  left: 20%;
+}
+
+.glass {
+  position: relative;
+  z-index: 1;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ヘッダー＆ナビゲーション */
+.topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  margin: 12px auto 0;
+  max-width: 1160px;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  text-decoration: none;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-mark {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, var(--green-deep), var(--pink-deep), var(--purple-deep));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-meaning {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(90, 60, 150, 0.1);
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, var(--green-deep), var(--pink-deep), var(--purple-deep));
+  color: #fff;
+}
+
+.points-chip {
+  background: #ffffff;
+  border: 1px solid rgba(90, 60, 150, 0.18);
+  border-radius: 999px;
+  padding: 6px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.points-chip strong {
+  color: var(--purple-deep);
+}
+
+.points-chip.large strong {
+  font-size: 18px;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 24px auto 64px;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.active {
+  display: block;
+}
+
+.app-intro {
+  margin-bottom: 16px;
+}
+
+.color-dots {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-green {
+  background: var(--green-deep);
+}
+
+.dot-pink {
+  background: var(--pink-deep);
+}
+
+.dot-purple {
+  background: var(--purple-deep);
+}
+
+.app-intro h1 {
+  margin: 4px 0 0;
+  font-size: 25px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--purple-deep);
+  display: block;
+}
+
+/* 今日の名言 */
+.quote-card {
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  border-left: 6px solid var(--green-deep);
+}
+
+.quote-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(36, 111, 80, 0.14);
+  color: var(--green-deep);
+  margin-bottom: 10px;
+}
+
+.quote-text {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.quote-author {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Re_Positive メインカード：ピュアホワイトのクリーン面でボタンが最高に引き立つ設計 */
+.re-positive-main {
+  padding: 32px 28px;
+  background: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 1);
+  box-shadow: 0 18px 44px rgba(84, 58, 138, 0.15);
+}
+
+.form-card {
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.re-header h2,
+.section-head h2,
+.form-card h2 {
+  margin: 4px 0 8px;
+  font-size: 22px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.stack-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stack-form input,
+.stack-form select,
+.stack-form textarea {
+  border: 1.5px solid rgba(90, 60, 150, 0.22);
+  border-radius: 16px;
+  padding: 13px 15px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fdfcff;
+  color: var(--text-main);
+}
+
+.stack-form textarea:focus,
+.stack-form input:focus,
+.stack-form select:focus {
+  outline: none;
+  border-color: var(--pink-deep);
+  box-shadow: 0 0 0 4px rgba(196, 47, 114, 0.12);
+}
+
+/* 2枚目の写真そのもの（余白切り抜き・カプセル型）が最も主役として引き立つステージ */
+.re-btn-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 16px;
+  border-radius: 22px;
+  background: #ffffff;
+}
+
+.re-image-submit-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.re-image-submit-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  filter: drop-shadow(0 14px 26px rgba(212, 56, 125, 0.34));
+}
+
+.re-image-submit-btn:active {
+  transform: scale(0.98);
+}
+
+/* 画像周囲の余白をぴったり切り抜いて表示するカプセルコンテナ */
+.re-btn-crop-box {
+  display: inline-block;
+  width: 340px;
+  max-width: 88vw;
+  border-radius: 999px;
+  overflow: hidden;
+  line-height: 0;
+  box-shadow: 0 10px 26px rgba(90, 60, 150, 0.22);
+}
+
+.re-positive-pill-img {
+  width: 103.5%;
+  max-width: none;
+  margin-left: -1.75%;
+  margin-top: -1.8%;
+  margin-bottom: -1.8%;
+  height: auto;
+  display: block;
+}
+
+.re-result {
+  margin-top: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.pattern-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(196, 47, 114, 0.14);
+  color: var(--pink-deep);
+}
+
+.result-block {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #f8f6fc;
+  border: 1px solid rgba(90, 60, 150, 0.12);
+}
+
+.result-block.highlight {
+  background: rgba(36, 111, 80, 0.11);
+  border-color: rgba(36, 111, 80, 0.28);
+}
+
+.result-block p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.result-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--purple-deep);
+}
+
+/* 思考分析 */
+.analytics-box {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(90, 60, 150, 0.12);
+}
+
+.analytics-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.analytics-head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.analytics-stat {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  background: #f6f3fc;
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+
+.analytics-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.bar-row {
+  background: #faf9fe;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(90, 60, 150, 0.08);
+}
+
+.bar-label-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(90, 60, 150, 0.12);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green-deep), var(--pink-deep), var(--purple-deep));
+}
+
+/* イベント＆バナー広告レイアウト */
+.featured-event-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.featured-event-row {
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  grid-template-columns: 1.3fr 0.75fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.featured-event-body h3 {
+  margin: 6px 0 8px;
+  font-size: 19px;
+}
+
+.event-meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--purple-deep);
+  margin: 0 0 10px;
+}
+
+.status-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.ad-banner-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ad-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.banner-link,
+.recipe-ad-media {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(33, 29, 43, 0.14);
+  transition: transform 0.18s ease;
+}
+
+.banner-link:hover,
+.recipe-ad-media:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.portfolio-banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* レシピ欄のプロテイン広告バナー */
+.recipe-ad-strip {
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 24px;
+  align-items: center;
+  border-left: 6px solid var(--green-deep);
+}
+
+.recipe-ad-copy h3 {
+  margin: 6px 0 8px;
+  font-size: 19px;
+}
+
+.section-head {
+  margin: 8px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.item-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.tag-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: rgba(36, 111, 80, 0.15);
+  color: var(--green-deep);
+}
+
+.pill-pink {
+  background: rgba(196, 47, 114, 0.15);
+  color: var(--pink-deep);
+}
+
+.pill-purple {
+  background: rgba(90, 60, 150, 0.15);
+  color: var(--purple-deep);
+}
+
+.item-card h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.item-card p {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.recipe-meta {
+  font-size: 13px;
+  background: #f7f5fc;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.primary-btn,
+.secondary-btn {
+  cursor: pointer;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.primary-btn {
+  border: none;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+  color: #fff;
+}
+
+.primary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  border: 1.5px solid var(--green-deep);
+  padding: 10px 18px;
+  background: #ffffff;
+  color: var(--green-deep);
+}
+
+.history-list {
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  gap: 10px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  background: #211d2b;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 820px) {
+  .featured-event-row,
+  .recipe-ad-strip {
+    grid-template-columns: 1fr;
+  }
+}
